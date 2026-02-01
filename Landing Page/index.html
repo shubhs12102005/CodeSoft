@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit - 10 Min Grocery Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">Blinkit</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">Why Blinkit</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#" class="cta-button">Download App</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Groceries in <span class="highlight">10 Minutes Flat!</span></h1>
+            <p>Fastest grocery delivery in your city. Fresh fruits, vegetables, dairy & 30K+ products delivered at lightning speed.</p>
+            <a href="#features" class="hero-cta">Start Shopping</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <h2 class="section-title">Why Everyone Loves Blinkit</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>10 Min Delivery</h3>
+                <p>Groceries at your doorstep before you finish your coffee.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛍️</div>
+                <h3>30K+ Products</h3>
+                <p>From fresh produce to daily essentials - we've got it all.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Competitive pricing with exclusive deals every day.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Super Easy App</h3>
+                <p>Order in 3 taps. Simple, fast, delightful.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌟</div>
+                <h3>Quality First</h3>
+                <p>Fresh products from trusted local stores only.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏙️</div>
+                <h3>500+ Cities</h3>
+                <p>Available across India. Growing every day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">About Blinkit</h2>
+            <p style="font-size: 1.3rem; color: #555; line-height: 1.8;">
+                Blinkit is India's fastest grocery delivery service. We partner with local stores to bring you 
+                fresh groceries, fruits, vegetables, dairy and daily essentials in just 10 minutes. 
+                Available in 500+ cities with 30K+ products.
+            </p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>10</h3>
+                <p>Min Delivery</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Cities</p>
+            </div>
+            <div class="stat-item">
+                <h3>30K+</h3>
+                <p>Products</p>
+            </div>
+            <div class="stat-item">
+                <h3>50M+</h3>
+                <p>Orders</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Blinkit</h3>
+                <p>Fastest grocery delivery service in India. Delivered in 10 minutes!</p>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="#">Grocery</a>
+                <a href="#">Fruits & Veg</a>
+                <a href="#">Dairy</a>
+                <a href="#">Essentials</a>
+            </div>
+            <div class="footer-section">
+                <h3>Download</h3>
+                <a href="#">📱 App Store</a>
+                <a href="#">📱 Google Play</a>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 3rem; border-top: 1px solid #333; color: #999;">
+            <p>&copy; 2026 Blinkit. All rights reserved. | Delivered in 10 mins!</p>
+        </div>
+    </footer>
+
+    <script>
+        // ✅ FIXED: Smooth scrolling for ALL navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        const headerOffset = 80; // Fixed header height
+                        const elementPosition = targetSection.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(0, 200, 81, 0.98)';
+                    header.style.backdropFilter = 'blur(20px)';
+                } else {
+                    header.style.background = 'linear-gradient(135deg, #00C851, #00A843)';
+                    header.style.backdropFilter = 'none';
+                }
+            });
+
+            // Scroll animations for feature cards
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.feature-card').forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = `all 0.8s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
